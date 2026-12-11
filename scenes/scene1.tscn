@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://duawl2o74dnp0"]
+
+[ext_resource type="Script" uid="uid://4u5qvtmxa4ac" path="res://scenes/scene_1.gd" id="1_rnpve"]
+[ext_resource type="Texture2D" uid="uid://dy2a04wlheli7" path="res://images/ui/Dialoguebox.png" id="2_m2sqd"]
+[ext_resource type="Texture2D" uid="uid://wy3n8m4o8ecq" path="res://images/ui/border.png" id="3_ho7oe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_m2sqd"]
+font_size = 53
+font_color = Color(0.11, 0.11, 0.11, 1)
+
+[node name="DialogueManager" type="CanvasLayer" unique_id=75228624]
+script = ExtResource("1_rnpve")
+
+[node name="DialogueBox" type="Control" parent="." unique_id=1956548240]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="box" type="Sprite2D" parent="DialogueBox" unique_id=468935842]
+position = Vector2(575.99994, 101.50001)
+scale = Vector2(1, 0.60185194)
+texture = ExtResource("2_m2sqd")
+
+[node name="DialogueText" type="Label" parent="DialogueBox" unique_id=74696619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = -7.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hello."
+label_settings = SubResource("LabelSettings_m2sqd")
+autowrap_mode = 3
+visible_characters = 1
+visible_ratio = 0.16666667
+
+[node name="border" type="Sprite2D" parent="DialogueBox" unique_id=1176721065]
+position = Vector2(578.5, -0.7685547)
+scale = Vector2(34.088234, 0.15386683)
+texture = ExtResource("3_ho7oe")

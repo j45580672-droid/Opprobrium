@@ -1,0 +1,278 @@
+[gd_scene format=4 uid="uid://52a7bdb08o24"]
+
+[ext_resource type="Script" uid="uid://du2lll66deesy" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bueik41wcadnh" path="res://scenes/playercollisions thing.gd" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://bxsgrfx0teo6e" path="res://sfx/Alright final wall.mp3" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://b17q6b3jy5g2q" path="res://images/lefthandv0001.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://dn34jeu3xh4h4" path="res://images/righthandv0011.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://cevih11t8sot5" path="res://images/righthandv0010.png" id="5_fjrip"]
+[ext_resource type="Texture2D" uid="uid://j0bp5nwpasqw" path="res://images/handsnothing.png" id="9_f1ej7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
+radius = 0.3881836
+height = 1.5981445
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qhqgy"]
+size = Vector3(0.20287228, 0.8213501, 0.18145752)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqkch"]
+size = Vector3(0.17628479, 0.56114435, 0.37875366)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fjrip"]
+size = Vector3(0.10101318, 0.23086548, 0.1875)
+
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_dqkch"]
+data = PackedByteArray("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4UBTGBsQB44WjSSZGaAZBEAKBiQUCRorMaFzHgtmosJFxAGw+nQSgElm8PFnEVlbW9+tEk6mlIFuUgiSjX/HYCgZkLhFgmG5I0hyDJlIDi1YhEhqJrC1Za3SWXZBaibI2krGeqRFzrPZTemYrB1JIoHlMSikexqxFbLPIZrfuUymHY9i7l/UFQRSSubqvpEZiVU8BT+FWxKvyy1lTRp57MC1KR2KWayjT8PvJ61u1FY3W5PPs/UA1rW5Vfpcuynclv2Z3F9I9GZZB1NnLIZlj11pdi+8nkD9UsE26em1WtVfyq46/Lsp2C616DP/amzijhiyQQAAAAmEojKz4GiMC2KLa41kqRDClHsm+8AI+Ld36I3d9vt/+MIt/32f6k9v/7VMQU1FMy4xMDCRpYhgAA0AkUfWuR00jOTYsFd+OJv//8eCtuCsRcVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7EGTsj/DwBsTPGAAKAAAP8OAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ni07"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tuyoq")
+}],
+"loop": true,
+"name": &"Left",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qlg0r")
+}],
+"loop": true,
+"name": &"Left p2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}],
+"loop": true,
+"name": &"None",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tuyoq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_f1ej7")
+}],
+"loop": true,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fjrip")
+}],
+"loop": true,
+"name": &"right p2",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath(".:forward_speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [-3]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.08726645, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = false
+tracks/2/path = NodePath(".:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "get bonked"
+length = 1.2666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath(".:forward_speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 1.1666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [-2, 1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 1.1666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.34906584, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.1666666),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.1, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ur7pv"]
+resource_name = "normal"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:forward_speed")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y4r1p"]
+_data = {
+&"RESET": SubResource("Animation_fjrip"),
+&"get bonked": SubResource("Animation_smehm"),
+&"normal": SubResource("Animation_ur7pv")
+}
+
+[node name="Player" type="RigidBody3D" unique_id=1575339703]
+linear_damp = 1.0
+script = ExtResource("1_3vyb7")
+forward_speed = -3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1250009113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00024414063, 0)
+shape = SubResource("CapsuleShape3D_qhqgy")
+
+[node name="sensors for wall" type="Node3D" parent="CollisionShape3D" unique_id=1010997568]
+script = ExtResource("2_qhqgy")
+
+[node name="Bonked?" type="Area3D" parent="CollisionShape3D/sensors for wall" unique_id=549432324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.00024414063, -0.29585993)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionShape3D/sensors for wall/Bonked?" unique_id=127883716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, -1.1368684e-13, 1, 0.0006775856, 0.00057983445, -0.19412231)
+shape = SubResource("BoxShape3D_qhqgy")
+
+[node name="Left hand" type="Area3D" parent="CollisionShape3D/sensors for wall" unique_id=718005897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74574476, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionShape3D/sensors for wall/Left hand" unique_id=1213719253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2726292, -0.002, 0)
+shape = SubResource("BoxShape3D_dqkch")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionShape3D/sensors for wall/Left hand" unique_id=206629525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09107202, -0.0018076897, -0.0073512495)
+shape = SubResource("BoxShape3D_fjrip")
+
+[node name="Right hand" type="Area3D" parent="CollisionShape3D/sensors for wall" unique_id=1619078017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0102879405, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionShape3D/sensors for wall/Right hand" unique_id=397094873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48775494, 0, 0)
+shape = SubResource("BoxShape3D_dqkch")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="CollisionShape3D/sensors for wall/Right hand" unique_id=1584996180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66628665, -0.0018076897, -0.0073512495)
+shape = SubResource("BoxShape3D_fjrip")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1679163295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.089, 0)
+current = true
+
+[node name="Player specific sfx handler" type="Node" parent="." unique_id=1670518760]
+
+[node name="Walldown" type="AudioStreamPlayer3D" parent="Player specific sfx handler" unique_id=9397802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5269496, 0)
+stream = ExtResource("3_qhqgy")
+volume_db = 80.0
+
+[node name="AudioListener2D" type="AudioListener3D" parent="Player specific sfx handler" unique_id=1114026218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09037602, 0)
+
+[node name="Up" type="AudioStreamPlayer3D" parent="Player specific sfx handler" unique_id=113974337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7810797, 0)
+stream = SubResource("AudioStreamMP3_dqkch")
+
+[node name="First person hands" type="AnimatedSprite3D" parent="." unique_id=1038164783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+no_depth_test = true
+sprite_frames = SubResource("SpriteFrames_4ni07")
+animation = &"Left p2"
+
+[node name="First person right hands2" type="AnimatedSprite3D" parent="." unique_id=790669033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+no_depth_test = true
+sprite_frames = SubResource("SpriteFrames_tuyoq")
+animation = &"right p2"
+
+[node name="PlayerAnimationPlayer" type="AnimationPlayer" parent="." unique_id=360470907]
+libraries/ = SubResource("AnimationLibrary_y4r1p")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="body_entered" from="CollisionShape3D/sensors for wall/Bonked?" to="CollisionShape3D/sensors for wall" method="_on_bonked_body_entered"]
+[connection signal="body_entered" from="CollisionShape3D/sensors for wall/Left hand" to="CollisionShape3D/sensors for wall" method="_on_left_hand_body_entered"]
+[connection signal="body_exited" from="CollisionShape3D/sensors for wall/Left hand" to="CollisionShape3D/sensors for wall" method="_on_left_hand_body_exited"]
+[connection signal="area_exited" from="CollisionShape3D/sensors for wall/Right hand" to="CollisionShape3D/sensors for wall" method="_on_right_hand_area_exited"]
+[connection signal="body_entered" from="CollisionShape3D/sensors for wall/Right hand" to="CollisionShape3D/sensors for wall" method="_on_right_hand_body_entered"]

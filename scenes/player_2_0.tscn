@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://de416npqw0gmu"]
+
+[ext_resource type="Script" uid="uid://dk3najh4lt8rj" path="res://scenes/player_2_0.gd" id="1_n64cg"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qhqgy"]
+radius = 0.3881836
+height = 1.5981445
+
+[node name="Player2_0" type="CharacterBody3D" unique_id=1657077117]
+script = ExtResource("1_n64cg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=71729946]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_g2els")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1250009113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.00024414063, 0)
+shape = SubResource("CapsuleShape3D_qhqgy")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1679163295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08938873, 0)
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=681532809]
+target_position = Vector3(0, -0.9, 0)
+collide_with_areas = true

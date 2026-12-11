@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://ciwgjoda3ftws"]
+
+[ext_resource type="Script" uid="uid://b3d3h7cjwcya7" path="res://node_2d.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://c1m63dlf7g222" path="res://Texture/lowquality_thing.png" id="2_epypp"]
+[ext_resource type="Shader" uid="uid://djqipglp8flo7" path="res://fears fathom.gdshader" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://vd722eb1fn4t" path="res://label2.gd" id="3_q6r6c"]
+[ext_resource type="AudioStream" uid="uid://bsnjvija6ki3g" path="res://Songs/thecorruptorsmotif.wav" id="5_q6r6c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q6r6c"]
+shader = ExtResource("3_0hol4")
+shader_parameter/aberration_strength = 3.0
+shader_parameter/blur_strength = 2.0
+shader_parameter/noise_strength = 0.048
+shader_parameter/vignette_strength = 0.78
+shader_parameter/scanline_strength = 0.016
+shader_parameter/distortion_strength = 0.1
+shader_parameter/ghost_strength = 0.12
+shader_parameter/flicker_strength = 0.005
+
+[node name="Node2D" type="Node2D" unique_id=843829939]
+script = ExtResource("1_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=957275290]
+position = Vector2(2221.5, 1432.5)
+scale = Vector2(9.566, 6.314)
+texture = ExtResource("2_epypp")
+
+[node name="Label" type="Label" parent="." unique_id=63364357]
+offset_left = 1519.0
+offset_top = 1850.0
+offset_right = 3176.0
+offset_bottom = 4006.0
+theme_override_font_sizes/font_size = 90
+text = "You escaped little astronaut.
+
+
+
+	Th1s isn't the e(d of my plan7
+
+
+
+
+   Go055y* l1t1le @stron#7t
+
+
+	
+     %e2 y5u s()n
+
+
+     	s22 y9u s(>:
+
+
+
+
+
+	     The End
+
+
+
+
+
+
+
+
+
+
+
+The EndThe EndThe EndThe EndThe EndThe EndThe End
+The EndThe EndThe EndThe EndThe EndThe EndThe End
+The EndThe EndThe EndThe EndThe EndThe EndThe End
+The EndThe EndThe EndThe EndThe EndThe EndThe EndThe End"
+script = ExtResource("3_q6r6c")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1906403586]
+material = SubResource("ShaderMaterial_q6r6c")
+position = Vector2(2208, 1046)
+scale = Vector2(9.511999, 4.768)
+texture = ExtResource("2_epypp")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=108612768]
+stream = ExtResource("5_q6r6c")
+volume_db = -20.0

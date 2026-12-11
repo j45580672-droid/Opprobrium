@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ccah3i14qb2gg"]
+
+[ext_resource type="PackedScene" uid="uid://52a7bdb08o24" path="res://scenes/player.tscn" id="1_yqmju"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yqmju"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ae4p7"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Spaceship" type="Node3D" unique_id=1086503739]
+
+[node name="CharacterBody3D" parent="." unique_id=2028243147 instance=ExtResource("1_yqmju")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98194844, 2.3016243)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=204351279]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+mesh = SubResource("PlaneMesh_yqmju")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="MeshInstance3D" unique_id=333096454]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D2" unique_id=2002079067]
+shape = SubResource("ConcavePolygonShape3D_ae4p7")

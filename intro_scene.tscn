@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dtxkxvjsyh80i"]
+
+[ext_resource type="Texture2D" uid="uid://c1m63dlf7g222" path="res://Texture/lowquality_thing.png" id="1_x3ncd"]
+[ext_resource type="Shader" uid="uid://djqipglp8flo7" path="res://fears fathom.gdshader" id="2_2glrg"]
+[ext_resource type="Script" uid="uid://lpfqtsyqfcnr" path="res://label.gd" id="2_o8unc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o8unc"]
+shader = ExtResource("2_2glrg")
+shader_parameter/aberration_strength = 3.0
+shader_parameter/blur_strength = 2.0
+shader_parameter/noise_strength = 0.048
+shader_parameter/vignette_strength = 0.78
+shader_parameter/scanline_strength = 0.016
+shader_parameter/distortion_strength = 0.1
+shader_parameter/ghost_strength = 0.12
+shader_parameter/flicker_strength = 0.005
+
+[node name="Intro scene" type="Node2D" unique_id=2009169430]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1112833775]
+position = Vector2(2221.5, 1432.5)
+scale = Vector2(9.566, 6.314)
+texture = ExtResource("1_x3ncd")
+
+[node name="Label" type="Label" parent="." unique_id=2143335616]
+offset_left = 1564.0
+offset_top = 1412.0
+offset_right = 2771.0
+offset_bottom = 10449.0
+theme_override_font_sizes/font_size = 80
+text = "Hello little astronaut
+
+
+
+
+
+
+...
+
+Matt?
+
+
+No  try again.
+
+
+Stop wasting my time
+
+Humor me
+
+Guess again
+
+I have work to do Matt
+
+
+
+I'm not Matt.
+
+I'll give you a clue,
+I'm not a son of adam.
+
+I won't pretend you're a frickin 
+robot Matt
+
+I told you I wasn't Matt.
+I'm not a robot either.
+
+....
+
+You could call me a..
+
+Divine influence.
+
+	Get ready little astronaut
+	Suit up
+
+   		  WASD
+
+
+  Left and Right arrows
+You are impeled to open both
+sides of the airlock.
+
+
+	Good luck escaping the mess
+
+we've made little astronaut"
+script = ExtResource("2_o8unc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=191507010]
+material = SubResource("ShaderMaterial_o8unc")
+position = Vector2(2208, 1046)
+scale = Vector2(9.511999, 4.768)
+texture = ExtResource("1_x3ncd")

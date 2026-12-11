@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cmuy73nrhm85y"]
+
+[ext_resource type="PackedScene" uid="uid://bu7wabhkj72uq" path="res://scene1.tscn" id="1_3sd7o"]
+
+[node name="Prison" type="Node2D" unique_id=2026298409]
+
+[node name="DialogueManager-scene_1" parent="." unique_id=75228624 instance=ExtResource("1_3sd7o")]
